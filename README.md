@@ -1,14 +1,26 @@
-[![Fjell Registry · Rust. Find a library by role.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-registry.jpg)](https://getfjell.com/registry.html?language=rust)
+# fjell-registry · Rust
 
-[Field guide](https://getfjell.com/registry.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-registry) · [Connections](https://getfjell.com/architecture.html?language=rust#part-registry) · [Playbook](https://github.com/fjellgrunn/rust-registry/blob/a64de8951554f4fc14690a2f9b87557ae84cc225/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Register scoped readers and resolve the correct one from the ordered kinds in an Item key. Handle missing and duplicate registrations explicitly.
 
-# Fjell registry for Rust
+[Source preview 0.1.0-alpha.1](https://github.com/fjellgrunn/rust-registry/tree/a64de8951554f4fc14690a2f9b87557ae84cc225) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Choose a library at runtime. Request the same role in two scopes and verify that each resolves to its own implementation.
+## Select a reader
 
-**Source preview · Rust 1.89+ · Apache-2.0**
+Register a reader using the complete sequence of key types. Resolve an entry under the declared parent kinds and reject an unregistered path. Check access to a referenced record separately, even if both readers use the same database.
 
-Route each Fjell key to a reader registered for its entire type path.
+**Public API** · `Registry`
+
+## Install in an application
+
+Use Rust 1.89 or later with Git. Add this line under `[dependencies]` in `Cargo.toml`.
+
+```toml
+fjell-registry = { git = "https://github.com/fjellgrunn/rust-registry", rev = "a64de8951554f4fc14690a2f9b87557ae84cc225" }
+```
+
+[API reference](https://getfjell.com/registry.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-registry) · [Dependencies](https://getfjell.com/architecture.html?language=rust#part-registry)
+
+## Implementation details
 
 Register the leaf kind followed by the immediate parent and then the remaining
 ancestors. A primary key uses a one-element coordinate. Registration refuses duplicate
@@ -27,7 +39,7 @@ and call `registry.get(&key)?` with the `Reader` trait in scope.
 ## Component boundary
 
 - Cargo crate `fjell-registry` exposes `fjell_registry`. See the [implementation](src/lib.rs) and [contract tests](tests).
-- Related Fjell dependencies in this language — [types](https://github.com/fjellgrunn/rust-types) · [core](https://github.com/fjellgrunn/rust-core) · [validation](https://github.com/fjellgrunn/rust-validation)
+- Related libraries · [types](https://github.com/fjellgrunn/rust-types) · [core](https://github.com/fjellgrunn/rust-core) · [validation](https://github.com/fjellgrunn/rust-validation)
 - The [component guide](https://getfjell.com/registry.html) compares roles across languages. The [Rust integration repository](https://github.com/fjellgrunn/rust) assembles the components.
 - Use the checkout with Git available. Source dependencies, when present, use reviewed Git revisions. This preview has no package-registry release.
 
